@@ -1,0 +1,706 @@
+```html
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Little Chinese Garden - Seri</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: #655b78;
+    background:
+        radial-gradient(ellipse at 15% 10%, #fff1fa 0%, transparent 40%),
+        radial-gradient(ellipse at 90% 30%, #d9c3f4 0%, transparent 45%),
+        linear-gradient(160deg, #c9b1ed, #e8d7f4 50%, #f8e5ed);
+    display: flex;
+    justify-content: center;
+    padding: 25px 16px 35px;
+}
+
+.app {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+.header {
+    padding: 15px 0 25px;
+}
+
+.small-title {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #9b80b7;
+    margin-bottom: 13px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 30px;
+    font-weight: normal;
+    color: #76638e;
+    margin: 0 0 10px;
+}
+
+.subtitle {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+    color: #9b87a9;
+}
+
+.decor {
+    color: #fff9ff;
+    letter-spacing: 9px;
+    font-size: 18px;
+    margin: 15px 0;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #857496;
+    margin-bottom: 9px;
+}
+
+.progress {
+    height: 6px;
+    background: #ffffff80;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 22px;
+}
+
+.progress-bar {
+    width: 0;
+    height: 100%;
+    background: #9c82bc;
+    transition: .3s;
+}
+
+.card {
+    min-height: 330px;
+    padding: 30px 20px;
+    border-radius: 28px;
+    background: rgba(255,255,255,.76);
+    border: 1px solid rgba(255,255,255,.9);
+    box-shadow: 0 15px 40px #77628c20;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.card:active {
+    transform: scale(.98);
+}
+
+.card-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #b09bc0;
+    margin-bottom: 30px;
+}
+
+.hanzi {
+    font-family: Georgia, serif;
+    font-size: 72px;
+    color: #8b72a7;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.pinyin {
+    font-size: 27px;
+    color: #bd8da9;
+    margin-bottom: 16px;
+}
+
+.meaning {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #756a7f;
+}
+
+.type {
+    margin-top: 16px;
+    font-size: 12px;
+    color: #a995b5;
+    background: #f1e8f6;
+    padding: 7px 15px;
+    border-radius: 20px;
+}
+
+.hint {
+    font-size: 12px;
+    color: #b8a9c3;
+    margin-top: 28px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 15px;
+    padding: 13px 16px;
+    font-size: 14px;
+    transition: .2s;
+    font-family: Arial, sans-serif;
+}
+
+button:active {
+    transform: scale(.95);
+}
+
+.sound {
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border-radius: 50%;
+    background: #ffffffc9;
+    color: #9278ae;
+    font-size: 21px;
+    margin-top: 16px;
+    box-shadow: 0 5px 15px #77628c15;
+}
+
+.navigation {
+    display: flex;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.navigation button {
+    flex: 1;
+}
+
+.primary {
+    background: #947eae;
+    color: white;
+}
+
+.secondary {
+    background: #ffffffa8;
+    color: #82718f;
+}
+
+.mastery {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.mastery button {
+    flex: 1;
+}
+
+.known {
+    background: #e5e9d9;
+    color: #718267;
+}
+
+.unknown {
+    background: #f5e0e9;
+    color: #a87891;
+}
+
+.tools {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 23px;
+}
+
+.tools button {
+    background: #ffffffa8;
+    color: #82718f;
+    font-size: 12px;
+    border: 1px solid #ffffff90;
+}
+
+.statistics {
+    margin-top: 22px;
+    background: #ffffff80;
+    padding: 17px;
+    border-radius: 18px;
+    font-size: 13px;
+    line-height: 2;
+    color: #867793;
+}
+
+.footer {
+    margin-top: 25px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    color: #9c86af;
+    letter-spacing: 1px;
+}
+
+[hidden] {
+    display: none !important;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div class="small-title">A LITTLE MOMENT FOR YOURSELF</div>
+        <h1>Little Chinese Garden</h1>
+        <div class="subtitle">
+            Every word is a little step forward.
+        </div>
+        <div class="decor">✧ ♡ ✧</div>
+    </header>
+
+    <div class="progress-info">
+        <span id="counter">1 / 15</span>
+        <span id="percent">0% đã nhớ</span>
+    </div>
+
+    <div class="progress">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="card" onclick="flipCard()">
+
+        <div class="card-label" id="label">CHỮ HÁN</div>
+
+        <div class="hanzi" id="hanzi"></div>
+
+        <div class="pinyin" id="pinyin" hidden></div>
+
+        <div class="meaning" id="meaning" hidden></div>
+
+        <div class="type" id="type" hidden></div>
+
+        <div class="hint" id="hint">
+            ✧ Chạm để mở bí mật ✧
+        </div>
+
+    </div>
+
+    <button class="sound" onclick="event.stopPropagation(); speak()">
+        ♫
+    </button>
+
+    <div class="navigation">
+        <button class="secondary" onclick="previous()">← Trước</button>
+        <button class="primary" onclick="next()">Tiếp theo →</button>
+    </div>
+
+    <div class="mastery">
+        <button class="known" onclick="mark(true)">
+            ✓ Đã nhớ
+        </button>
+
+        <button class="unknown" onclick="mark(false)">
+            ✗ Chưa nhớ
+        </button>
+    </div>
+
+    <div class="tools">
+        <button onclick="shuffleCards()">🔀 Ngẫu nhiên</button>
+        <button onclick="showAll()">♡ Tất cả từ</button>
+        <button onclick="reviewUnknown()">↻ Ôn từ chưa nhớ</button>
+        <button onclick="resetCards()">Xóa tiến độ</button>
+    </div>
+
+    <div class="statistics" id="statistics"></div>
+
+    <div class="footer">
+        Made with love by Seri ♡
+    </div>
+
+</div>
+
+<script>
+
+// TỪ VỰNG
+
+const originalCards = [
+
+    {
+        hanzi: "代表",
+        pinyin: "dàibiǎo",
+        meaning: "Đại diện, thay mặt",
+        type: "Động từ"
+    },
+
+    {
+        hanzi: "代替",
+        pinyin: "dàitì",
+        meaning: "Thay thế",
+        type: "Động từ"
+    },
+
+    {
+        hanzi: "大夫",
+        pinyin: "dàifu",
+        meaning: "Bác sĩ, thầy thuốc",
+        type: "Danh từ"
+    },
+
+    {
+        hanzi: "当",
+        pinyin: "dāng",
+        meaning: "Làm, đảm nhiệm",
+        type: "Động từ"
+    },
+
+    {
+        hanzi: "当地",
+        pinyin: "dāngdì",
+        meaning: "Nơi đó",
+        type: "Danh từ"
+    },
+
+    {
+        hanzi: "当时",
+        pinyin: "dāngshí",
+        meaning: "Lúc đó, khi đó",
+        type: "Danh từ"
+    },
+
+    {
+        hanzi: "刀",
+        pinyin: "dāo",
+        meaning: "Dao",
+        type: "Danh từ"
+    },
+
+    {
+        hanzi: "导游",
+        pinyin: "dǎoyóu",
+        meaning: "Hướng dẫn viên du lịch",
+        type: "Danh từ"
+    },
+
+    {
+        hanzi: "到处",
+        pinyin: "dàochù",
+        meaning: "Khắp nơi",
+        type: "Phó từ"
+    },
+
+    {
+        hanzi: "到底",
+        pinyin: "dàodǐ",
+        meaning: "Rốt cuộc, cuối cùng",
+        type: "Phó từ"
+    },
+
+    {
+        hanzi: "道理",
+        pinyin: "dàolǐ",
+        meaning: "Đạo lí",
+        type: "Danh từ"
+    },
+
+    {
+        hanzi: "道歉",
+        pinyin: "dàoqiàn",
+        meaning: "Xin lỗi",
+        type: "Động từ"
+    },
+
+    {
+        hanzi: "得意",
+        pinyin: "déyì",
+        meaning: "Đắc ý",
+        type: "Hình dung từ"
+    },
+
+    {
+        hanzi: "得",
+        pinyin: "děi",
+        meaning: "Phải, cần phải",
+        type: "Động từ"
+    },
+
+    {
+        hanzi: "等",
+        pinyin: "děng",
+        meaning: "Vân vân",
+        type: "Trợ từ"
+    }
+
+];
+
+// KHỞI TẠO
+
+let cards = [...originalCards];
+let index = 0;
+let flipped = false;
+
+let known = JSON.parse(
+    localStorage.getItem("seri_d_known") || "[]"
+);
+
+let unknown = JSON.parse(
+    localStorage.getItem("seri_d_unknown") || "[]"
+);
+
+// HIỂN THỊ
+
+function display() {
+
+    const word = cards[index];
+
+    document.getElementById("hanzi").textContent =
+        word.hanzi;
+
+    document.getElementById("pinyin").textContent =
+        word.pinyin;
+
+    document.getElementById("meaning").textContent =
+        word.meaning;
+
+    document.getElementById("type").textContent =
+        word.type;
+
+    document.getElementById("counter").textContent =
+        `${index + 1} / ${cards.length}`;
+
+    flipped = false;
+
+    updateCard();
+    updateStats();
+
+}
+
+// LẬT THẺ
+
+function flipCard() {
+
+    flipped = !flipped;
+    updateCard();
+
+}
+
+function updateCard() {
+
+    document.getElementById("pinyin").hidden =
+        !flipped;
+
+    document.getElementById("meaning").hidden =
+        !flipped;
+
+    document.getElementById("type").hidden =
+        !flipped;
+
+    document.getElementById("label").textContent =
+        flipped ? "REVEAL THE MEANING" : "CHINESE WORD";
+
+    document.getElementById("hint").textContent =
+        flipped
+        ? "Đọc thành tiếng và ghi nhớ nhé ♡"
+        : "✧ Chạm để mở bí mật ✧";
+
+}
+
+// CHUYỂN TỪ
+
+function next() {
+
+    index = (index + 1) % cards.length;
+    display();
+
+}
+
+function previous() {
+
+    index = (index - 1 + cards.length) % cards.length;
+    display();
+
+}
+
+// PHÁT ÂM
+
+function speak() {
+
+    if (!window.speechSynthesis) {
+        alert("Trình duyệt không hỗ trợ phát âm.");
+        return;
+    }
+
+    speechSynthesis.cancel();
+
+    const utterance = new SpeechSynthesisUtterance(
+        cards[index].hanzi
+    );
+
+    utterance.lang = "zh-CN";
+    utterance.rate = 0.8;
+
+    speechSynthesis.speak(utterance);
+
+}
+
+// ĐÁNH DẤU
+
+function mark(isKnown) {
+
+    const word = cards[index].hanzi;
+
+    known = known.filter(w => w !== word);
+    unknown = unknown.filter(w => w !== word);
+
+    if (isKnown) {
+        known.push(word);
+    } else {
+        unknown.push(word);
+    }
+
+    save();
+    next();
+
+}
+
+// LƯU TIẾN ĐỘ
+
+function save() {
+
+    localStorage.setItem(
+        "seri_d_known",
+        JSON.stringify(known)
+    );
+
+    localStorage.setItem(
+        "seri_d_unknown",
+        JSON.stringify(unknown)
+    );
+
+    updateStats();
+
+}
+
+// THỐNG KÊ
+
+function updateStats() {
+
+    const total = originalCards.length;
+
+    const knownCount = originalCards.filter(
+        w => known.includes(w.hanzi)
+    ).length;
+
+    const unknownCount = originalCards.filter(
+        w => unknown.includes(w.hanzi)
+    ).length;
+
+    const percent = Math.round(
+        knownCount / total * 100
+    );
+
+    document.getElementById("percent").textContent =
+        percent + "% đã nhớ";
+
+    document.getElementById("progressBar").style.width =
+        percent + "%";
+
+    document.getElementById("statistics").innerHTML = `
+        ♡ Đã nhớ: <b>${knownCount}/${total}</b><br>
+        ✧ Chưa nhớ: <b>${unknownCount}</b> từ<br>
+        🌷 Tiến độ học: <b>${percent}%</b>
+    `;
+
+}
+
+// XÁO TRỘN
+
+function shuffleCards() {
+
+    cards = [...originalCards];
+
+    for (let i = cards.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [cards[i], cards[j]] = [cards[j], cards[i]];
+
+    }
+
+    index = 0;
+    display();
+
+}
+
+// TẤT CẢ TỪ
+
+function showAll() {
+
+    cards = [...originalCards];
+    index = 0;
+    display();
+
+}
+
+// ÔN TỪ CHƯA NHỚ
+
+function reviewUnknown() {
+
+    cards = originalCards.filter(
+        w => unknown.includes(w.hanzi)
+    );
+
+    if (cards.length === 0) {
+
+        alert("Em đã ôn hết những từ được đánh dấu chưa nhớ rồi! ♡");
+
+        cards = [...originalCards];
+        index = 0;
+        display();
+
+        return;
+    }
+
+    index = 0;
+    display();
+
+}
+
+// XÓA TIẾN ĐỘ
+
+function resetCards() {
+
+    if (confirm("Em có chắc muốn xóa toàn bộ tiến độ học?")) {
+
+        known = [];
+        unknown = [];
+
+        save();
+
+        cards = [...originalCards];
+        index = 0;
+
+        display();
+
+    }
+
+}
+
+// BẮT ĐẦU
+
+display();
+
+</script>
+
+</body>
+</html>
+```
