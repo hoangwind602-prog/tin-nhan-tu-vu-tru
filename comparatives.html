@@ -1,0 +1,327 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Comparison Quest | Made by Seri</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px 12px;
+ font-family:Arial,sans-serif;
+ color:#34344a;
+ background:linear-gradient(135deg,#fff4f5,#f1edff,#effaff);
+ min-height:100vh;
+}
+.container{max-width:720px;margin:auto}
+header{text-align:center;margin:15px 0 25px}
+.brand{font-size:12px;letter-spacing:3px;color:#bb7897;font-weight:bold}
+h1{font-size:36px;margin:12px 0;color:#555078}
+.subtitle{color:#888;font-size:14px;line-height:1.6}
+.card{
+ background:white;border-radius:24px;
+ padding:25px;box-shadow:0 10px 35px #7772;
+ margin-bottom:18px;
+}
+.topics{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:22px 0}
+.topic{padding:9px 13px;border-radius:30px;font-size:12px;font-weight:bold}
+.t1{background:#ffe3eb}.t2{background:#e9e3ff}.t3{background:#def4f5}
+button{cursor:pointer;font-size:15px;font-weight:bold;border:0}
+.primary{
+ background:#7770a9;color:white;padding:15px 30px;
+ border-radius:14px;box-shadow:0 5px 0 #514b7d;
+}
+.primary:active{transform:translateY(3px);box-shadow:none}
+.center{text-align:center}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.stat{background:#faf8fc;padding:13px 5px;text-align:center;border-radius:14px}
+.stat small{display:block;color:#999;font-size:11px;margin-bottom:7px}
+.stat strong{font-size:21px}
+.progress{height:9px;background:#eee;border-radius:20px;margin:20px 0;overflow:hidden}
+.progress-bar{height:100%;width:0;background:#c18bab;transition:.3s}
+.question-info{display:flex;justify-content:space-between;align-items:center}
+.category{background:#ffe8ef;color:#a75c7d;padding:8px 12px;border-radius:20px;font-size:11px;font-weight:bold}
+.question{font-size:23px;line-height:1.5;font-weight:bold;margin:25px 0}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{
+ padding:16px;text-align:left;border:1px solid #eee;
+ background:#fff;border-radius:13px;color:#45445a;
+}
+.answer:hover{background:#faf5ff;border-color:#b5a9dc}
+.answer.correct{background:#e2f5e6;border-color:#78bd8b}
+.answer.wrong{background:#ffe5e5;border-color:#e69a9a}
+.answer:disabled{cursor:default}
+.feedback{padding:15px;border-radius:13px;margin-top:17px;line-height:1.6;display:none}
+.good{display:block;background:#e9f7eb;color:#327447}
+.bad{display:block;background:#fff0ef;color:#a44949}
+.next{display:none;background:#eae5fa;color:#5d548d;padding:13px 20px;border-radius:12px}
+.footer{text-align:center;color:#b18a9e;font-size:11px;letter-spacing:2px;margin:25px}
+@media(max-width:500px){
+ body{padding:12px 9px}
+ .card{padding:19px}
+ .answers{grid-template-columns:1fr}
+ h1{font-size:30px}
+ .question{font-size:20px}
+}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+ <div class="brand">SERi's STUDY CORNER ✿</div>
+ <h1>🌷 Comparison Quest</h1>
+ <p class="subtitle">Chinh phục 100 câu hỏi về các dạng so sánh trong tiếng Anh!</p>
+</header>
+
+<section class="card center" id="welcome">
+ <div style="font-size:42px">📚✨</div>
+ <h2>Ready to play?</h2>
+ <p class="subtitle">Học ngữ pháp qua trò chơi, tích lũy điểm và thử thách bản thân!</p>
+ <div class="topics">
+  <span class="topic t1">So sánh hơn</span>
+  <span class="topic t2">So sánh hơn nhất</span>
+  <span class="topic t3">So sánh ngang bằng</span>
+ </div>
+ <p><b>100 câu hỏi · 10 điểm/câu</b></p>
+ <button class="primary" onclick="startGame()">BẮT ĐẦU →</button>
+</section>
+
+<section class="card" id="game" style="display:none">
+ <div class="stats">
+  <div class="stat"><small>ĐIỂM</small><strong id="score">0</strong></div>
+  <div class="stat"><small>CHUỖI ĐÚNG 🔥</small><strong id="streak">0</strong></div>
+  <div class="stat"><small>TIẾN ĐỘ</small><strong id="progressText">0/100</strong></div>
+ </div>
+ <div class="progress"><div class="progress-bar" id="progressBar"></div></div>
+ <div class="question-info">
+  <span class="category" id="category">SO SÁNH HƠN</span>
+  <small id="questionNumber">CÂU 1/100</small>
+ </div>
+ <div class="question" id="question"></div>
+ <div class="answers" id="answers"></div>
+ <div class="feedback" id="feedback"></div>
+ <div class="center" style="margin-top:20px">
+  <button class="next" id="next" onclick="nextQuestion()">CÂU TIẾP THEO →</button>
+ </div>
+</section>
+
+<section class="card center" id="result" style="display:none">
+ <div style="font-size:45px">🏆</div>
+ <h2>Hoàn thành thử thách!</h2>
+ <h1 id="finalScore">0/1000</h1>
+ <p id="resultMessage"></p>
+ <p id="resultDetail"></p>
+ <button class="primary" onclick="startGame()">CHƠI LẠI ↻</button>
+</section>
+
+<div class="footer">MADE WITH ♡ BY SERI</div>
+</div>
+
+<script>
+
+const bank = [
+["tall","taller","the tallest","Tom is ___ than Nam.","Mount Everest is ___ mountain in the world.","Tom is ___ his brother."],
+["short","shorter","the shortest","My pencil is ___ than yours.","This is ___ building in the street.","This ruler is ___ that one."],
+["small","smaller","the smallest","A mouse is ___ than a cat.","This is ___ room in the house.","My bag is ___ yours."],
+["large","larger","the largest","This box is ___ than that one.","Asia is ___ continent in the world.","This classroom is ___ that one."],
+["big","bigger","the biggest","An elephant is ___ than a horse.","That is ___ cake at the party.","This apple is ___ that one."],
+["fast","faster","the fastest","A train is ___ than a bus.","Cheetahs are ___ land animals.","My bike is ___ yours."],
+["slow","slower","the slowest","A turtle is ___ than a rabbit.","This is ___ computer in the office.","This car is ___ that one."],
+["young","younger","the youngest","My cousin is ___ than me.","Ben is ___ student in the class.","Anna is ___ her cousin."],
+["old","older","the oldest","My grandfather is ___ than my father.","She is ___ person in the village.","This house is ___ that one."],
+["cheap","cheaper","the cheapest","This shirt is ___ than that jacket.","That shop sells ___ clothes here.","This pen is ___ that one."],
+["expensive","more expensive","the most expensive","A car is ___ than a bicycle.","This is ___ restaurant in town.","This watch is ___ that one."],
+["beautiful","more beautiful","the most beautiful","This garden is ___ than the park.","She is ___ girl in the painting.","Your dress is ___ mine."],
+["interesting","more interesting","the most interesting","This book is ___ than the film.","It is ___ story in the collection.","This lesson is ___ the previous one."],
+["difficult","more difficult","the most difficult","Math is ___ than art.","This is ___ question in the test.","This exercise is ___ that one."],
+["important","more important","the most important","Health is ___ than wealth.","This is ___ decision of my life.","English is ___ math to me."],
+["comfortable","more comfortable","the most comfortable","This sofa is ___ than that chair.","It is ___ seat on the bus.","These shoes are ___ those shoes."],
+["popular","more popular","the most popular","Football is ___ than chess here.","She is ___ singer in the group.","This app is ___ that one."],
+["careful","more careful","the most careful","You should be ___ than before.","He is ___ driver in the family.","Mai is ___ her brother."],
+["good","better","the best","This cake tastes ___ than yesterday's.","That was ___ film I've ever seen.","Your idea is ___ mine."],
+["bad","worse","the worst","The weather is ___ than yesterday.","It was ___ day of the week.","My headache is ___ yours."],
+["far","farther","the farthest","The station is ___ than the bank.","This is ___ planet from the Sun.","My school is ___ yours."],
+["hot","hotter","the hottest","Today is ___ than Monday.","July is ___ month here.","The tea is ___ the coffee."],
+["cold","colder","the coldest","Winter is ___ than autumn.","January is ___ month here.","The water is ___ the juice."],
+["happy","happier","the happiest","She looks ___ today than yesterday.","It was ___ moment of my life.","He is ___ his best friend."],
+["easy","easier","the easiest","This task is ___ than the last one.","That is ___ way to solve it.","This game is ___ the other game."],
+["busy","busier","the busiest","I am ___ this week than last week.","Monday is ___ day at the shop.","Dad is ___ Mom today."],
+["noisy","noisier","the noisiest","The market is ___ than the library.","This is ___ room in the house.","Our street is ___ theirs."],
+["heavy","heavier","the heaviest","This bag is ___ than mine.","That is ___ box of all.","The red suitcase is ___ the blue one."],
+["strong","stronger","the strongest","My brother is ___ than me.","He is ___ player on the team.","This coffee is ___ the tea."],
+["weak","weaker","the weakest","The signal is ___ here than upstairs.","This is ___ link in the chain.","The light is ___ the other one."],
+["bright","brighter","the brightest","The sun is ___ than the moon.","Venus is one of ___ objects in the night sky.","This lamp is ___ that one."],
+["wide","wider","the widest","This road is ___ than that street.","It is ___ river in the region.","The blue ribbon is ___ the pink one."],
+["thick","thicker","the thickest","This book is ___ than that one.","That is ___ wall in the building.","The red blanket is ___ the blue one."],
+["thin","thinner","the thinnest","This paper is ___ than cardboard.","That is ___ book on the shelf.","The blue line is ___ the black one."]
+];
+
+// Tạo 100 câu hỏi, phân bổ 3 dạng so sánh
+const questions = [];
+
+bank.forEach((item, i) => {
+ const [base, comparative, superlative, q1, q2, q3] = item;
+
+ const sets = [
+  {
+   type:"SO SÁNH HƠN",
+   question:q1,
+   answer:comparative,
+   options:[comparative,base,superlative,"more "+base],
+   explanation:`So sánh hơn: ${base} → ${comparative}.`
+  },
+  {
+   type:"SO SÁNH HƠN NHẤT",
+   question:q2,
+   answer:superlative,
+   options:[superlative,comparative,"the more "+base,base],
+   explanation:`So sánh hơn nhất: ${superlative}. Thường dùng the + dạng so sánh hơn nhất.`
+  },
+  {
+   type:"SO SÁNH NGANG BẰNG",
+   question:q3,
+   answer:`as ${base} as`,
+   options:[`as ${base} as`,`more ${base} than`,comparative,superlative],
+   explanation:`So sánh ngang bằng: as + tính từ nguyên mẫu + as.`
+  }
+ ];
+
+ sets.forEach(s => {
+  questions.push(s);
+ });
+});
+
+// Xáo trộn câu hỏi
+function shuffle(array){
+ return [...array].sort(() => Math.random() - 0.5);
+}
+
+let quiz = [];
+let current = 0;
+let score = 0;
+let streak = 0;
+let correct = 0;
+let answered = false;
+
+function startGame(){
+ quiz = shuffle(questions).slice(0,100);
+ current = 0;
+ score = 0;
+ streak = 0;
+ correct = 0;
+
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("result").style.display="none";
+ document.getElementById("game").style.display="block";
+
+ showQuestion();
+}
+
+function showQuestion(){
+ answered = false;
+ const q = quiz[current];
+
+ document.getElementById("score").textContent=score;
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("progressText").textContent=current+"/100";
+ document.getElementById("progressBar").style.width=(current/100*100)+"%";
+ document.getElementById("category").textContent=q.type;
+ document.getElementById("questionNumber").textContent=`CÂU ${current+1}/100`;
+ document.getElementById("question").textContent=q.question;
+
+ const answers = shuffle([...q.options]);
+ const box = document.getElementById("answers");
+ box.innerHTML="";
+
+ answers.forEach(option=>{
+  const btn=document.createElement("button");
+  btn.className="answer";
+  btn.textContent=option;
+  btn.onclick=()=>checkAnswer(btn,option,q);
+  box.appendChild(btn);
+ });
+
+ const feedback=document.getElementById("feedback");
+ feedback.className="feedback";
+ feedback.textContent="";
+ document.getElementById("next").style.display="none";
+}
+
+function checkAnswer(btn,selected,q){
+ if(answered)return;
+ answered=true;
+
+ const isCorrect=selected===q.answer;
+ const buttons=document.querySelectorAll(".answer");
+
+ buttons.forEach(b=>{
+  b.disabled=true;
+  if(b.textContent===q.answer){
+   b.classList.add("correct");
+  }
+ });
+
+ const feedback=document.getElementById("feedback");
+
+ if(isCorrect){
+  score+=10;
+  correct++;
+  streak++;
+
+  feedback.className="feedback good";
+  feedback.innerHTML="🎉 Chính xác! +10 điểm<br>"+q.explanation;
+ }else{
+  streak=0;
+  btn.classList.add("wrong");
+
+  feedback.className="feedback bad";
+  feedback.innerHTML=`Chưa chính xác! Đáp án đúng: <b>${q.answer}</b><br>${q.explanation}`;
+ }
+
+ document.getElementById("score").textContent=score;
+ document.getElementById("streak").textContent=streak;
+ document.getElementById("progressText").textContent=(current+1)+"/100";
+ document.getElementById("progressBar").style.width=((current+1)/100*100)+"%";
+
+ const next=document.getElementById("next");
+ next.style.display="inline-block";
+ next.textContent=current===99?"XEM KẾT QUẢ 🏆":"CÂU TIẾP THEO →";
+}
+
+function nextQuestion(){
+ current++;
+
+ if(current>=100){
+  showResult();
+ }else{
+  showQuestion();
+ }
+}
+
+function showResult(){
+ document.getElementById("game").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("finalScore").textContent=score+"/1000";
+
+ let message="";
+
+ if(score>=900){
+  message="🌟 Xuất sắc! Bạn đã nắm rất vững kiến thức so sánh!";
+ }else if(score>=750){
+  message="💗 Rất tốt! Hãy tiếp tục phát huy nhé!";
+ }else if(score>=500){
+  message="🌷 Bạn đã có nền tảng. Cố gắng luyện tập thêm!";
+ }else{
+  message="🌱 Đừng bỏ cuộc! Học từng chút một sẽ tạo nên tiến bộ.";
+ }
+
+ document.getElementById("resultMessage").textContent=message;
+
+ document.getElementById("resultDetail").textContent=
+ `Số câu đúng: ${correct}/100 · Số câu sai: ${100-correct}/100 · Tỷ lệ chính xác: ${correct}%`;
+}
+</script>
+</body>
+</html>
